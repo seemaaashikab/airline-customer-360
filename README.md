@@ -8,6 +8,8 @@ initiative.
 Built on the public [Airline Passenger Satisfaction](https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction)
 dataset (~130K passenger records). No confidential data is used.
 
+The insights can be observed in https://seemaaashikab.github.io/airline-customer-360/docs/Airline_Customer360_Insight_Brief.html
+
 ## The problem
 
 The airline's customer information is scattered across booking, loyalty, and
