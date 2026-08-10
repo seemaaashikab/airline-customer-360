@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airline Customer 360, Insight Brief</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --ink:#101820; --paper:#F7F5F0; --line:#DAD5CC;
+    --accent:#C8102E;      /* alert red, the churn risk */
+    --steel:#2E4B6B;       /* steel blue, stable data */
+    --muted:#6B6F76;
+    --good:#3F7D5C;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Georgia",serif;background:var(--paper);color:var(--ink);line-height:1.55}
+  .wrap{max-width:900px;margin:0 auto;padding:56px 32px 96px}
+  .eyebrow{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);font-weight:700}
+  h1{font-size:44px;line-height:1.1;margin:14px 0 8px;letter-spacing:-.01em}
+  .sub{font-size:19px;color:var(--muted);margin-bottom:8px}
+  .meta{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:28px 0 0;
+    display:flex;gap:24px;flex-wrap:wrap}
+  .meta b{color:var(--ink)}
+
+  /* the headline finding */
+  .finding{margin:52px 0 12px;padding:36px;background:var(--ink);color:#fff;border-radius:4px;position:relative;overflow:hidden}
+  .finding::after{content:"";position:absolute;top:0;right:0;width:6px;height:100%;background:var(--accent)}
+  .finding .big{font-size:88px;line-height:1;font-weight:700;color:#fff;letter-spacing:-.02em}
+  .finding .big span{color:var(--accent)}
+  .finding .stmt{font-size:22px;margin-top:10px;max-width:640px}
+  .finding .ctx{font-family:"Helvetica Neue",Arial,sans-serif;font-size:14px;color:#B9BEC6;margin-top:14px}
+
+  h2{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--steel);font-weight:700;margin:56px 0 18px;padding-bottom:8px;border-bottom:2px solid var(--steel)}
+  p.lead{font-size:18px;margin-bottom:18px}
+  .chartcard{background:#fff;border:1px solid var(--line);border-radius:4px;padding:24px 24px 12px;margin:18px 0}
+  .chartcard .cap{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;color:var(--muted);margin-top:6px}
+  .chartbox{position:relative;height:300px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:680px){.two{grid-template-columns:1fr}.finding .big{font-size:60px}h1{font-size:32px}}
+
+  .takeaway{display:flex;gap:14px;align-items:flex-start;margin:14px 0;font-size:17px}
+  .takeaway .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:8px;background:var(--accent)}
+  .takeaway.blue .dot{background:var(--steel)}
+  .takeaway.green .dot{background:var(--good)}
+
+  .reco{margin-top:20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--good);border-radius:4px;padding:24px}
+  .reco h3{font-family:"Helvetica Neue",Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--good);margin-bottom:12px}
+  .reco ol{margin-left:20px}.reco li{margin:8px 0;font-size:17px}
+
+  .note{font-family:"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);
+    background:#EFEBE3;border-radius:4px;padding:14px 16px;margin-top:40px}
+  .yours{color:var(--accent);font-weight:700}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
+    font-family:"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Customer 360 · Insight Brief</div>
+  <h1>The loyalty problem hiding in plain sight</h1>
+  <div class="sub">What a unified view of the airline's customers reveals, and what to do about it.</div>
+  <div class="meta">
+    <span><b>Analyst</b> Seema Aashikab Anees Ahmed</span>
+    <span><b>Data</b> 129,880 passenger records</span>
+    <span><b>Method</b> Unified Customer 360 view + segmentation</span>
+  </div>
+
+  <!-- HEADLINE FINDING -->
+  <div class="finding">
+    <div class="big"><span>52%</span></div>
+    <div class="stmt">of the airline's <b>loyal</b> customers are <b>not satisfied</b>.</div>
+    <div class="ctx">That is more than 55,000 loyal flyers in this dataset who keep choosing the airline while quietly unhappy. Over half the loyal base is a churn risk that a fragmented data view never surfaces.</div>
+  </div>
+  <p class="lead" style="margin-top:24px">Loyalty programmes measure whether people <em>come back</em>. They rarely measure whether those people are <em>happy</em>. Unifying booking, loyalty, and profile data into one view exposes the gap, and here the gap is enormous: the majority of loyal customers are dissatisfied right now.</p>
+
+  <!-- WHY IT MATTERS: class gap -->
+  <h2>Satisfaction is bought with cabin class</h2>
+  <p class="lead">The clearest driver of satisfaction is not loyalty status. It is what cabin they sit in. Economy passengers are barely a quarter as likely to be satisfied as Business.</p>
+  <div class="chartcard">
+    <div class="chartbox"><canvas id="classChart"></canvas></div>
+    <div class="cap">Satisfaction rate by cabin class. The 51-point gap between Business and Economy is the single largest lever in the data, and Economy is 45% of all passengers.</div>
+  </div>
+  <div class="takeaway"><span class="dot"></span><div><b>So what:</b> the experience problem concentrates in Economy, where nearly half of customers sit. Small improvements there move the biggest population.</div></div>
+  <div class="takeaway blue"><span class="dot"></span><div><b>A candidate cause:</b> dissatisfied customers averaged longer delays than satisfied ones (33 vs 25 minutes). Delay is a signal worth investigating as a driver, not yet a proven cause.</div></div>
+
+  <!-- SEGMENTS -->
+  <h2>Four customers, not one</h2>
+  <p class="lead">A single view lets us split the base into groups that need different things, and one group needs rescuing.</p>
+  <div class="two">
+    <div class="chartcard"><div class="chartbox"><canvas id="segSize"></canvas></div>
+      <div class="cap">Share of customers by segment.</div></div>
+    <div class="chartcard"><div class="chartbox"><canvas id="segSat"></canvas></div>
+      <div class="cap">Satisfaction within each segment. Dissatisfied Loyal sits at zero by definition, and it's 1 in 8 customers.</div></div>
+  </div>
+  <div class="takeaway blue"><span class="dot"></span><div><b>Frequent Business (51%)</b> is the revenue engine. Protect it.</div></div>
+  <div class="takeaway"><span class="dot"></span><div><b>Dissatisfied Loyal (28%)</b> is the emergency: more than 1 in 4 customers, loyal, valuable, and unhappy right now.</div></div>
+  <div class="takeaway green"><span class="dot"></span><div><b>At-Risk / Disloyal (18%)</b> is the win-back opportunity, worth a targeted offer rather than premium spend.</div></div>
+
+  <!-- RECOMMENDATION -->
+  <h2>What I'd recommend</h2>
+  <div class="reco">
+    <h3>Priority actions</h3>
+    <ol>
+      <li><b>Run two tracks in parallel, because the problem is too big to sequence.</b> With over half the loyal base dissatisfied, a delivery team should act on quick wins now while a separate analysis team diagnoses root causes. Waiting for a full diagnosis before doing anything would leave a 28% segment unhappy for too long.</li>
+      <li><b>Act track: target the Economy experience gap first.</b> Economy is 45% of passengers and sits at 19% satisfaction, so it is the largest population and the biggest deficit. Start with the delay signal (dissatisfied flyers saw longer delays) as a testable, tangible lever.</li>
+      <li><b>Analysis track: root-cause the Dissatisfied Loyal segment.</b> Understand why loyal customers are unhappy before committing large spend, so budget goes to the real driver rather than a guess. Feed findings back to the act track continuously.</li>
+    </ol>
+  </div>
+  <p class="lead" style="margin-top:22px">The through-line is revenue protection first: unhappy loyal customers churn quietly and cost the most to replace. The case compounds across satisfaction, cost-efficient targeting, and long-term loyalty value, so the same actions pay back on four fronts at once. Given the scale, act and analyse at the same time rather than one after the other.</p>
+
+  <div class="note">
+    <b>Data note:</b> figures are computed from the full unified Customer 360 view of 129,880 passenger records. The delay observation is a correlation and a candidate root cause, not yet a proven one.
+  </div>
+
+  <footer>
+    <span>Airline Customer 360 · Insight Brief</span>
+    <span>github.com/seemaaashikab/airline-customer-360</span>
+  </footer>
+</div>
+
+<script>
+const steel="#2E4B6B", accent="#C8102E", good="#3F7D5C", muted="#6B6F76", line="#DAD5CC";
+Chart.defaults.font.family="Helvetica Neue, Arial, sans-serif";
+Chart.defaults.color=muted;
+
+new Chart(document.getElementById('classChart'),{
+  type:'bar',
+  data:{labels:['Business','Eco Plus','Economy'],
+    datasets:[{data:[69.4,24.6,18.8],
+      backgroundColor:[steel,steel,accent],borderRadius:4,barThickness:64}]},
+  options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.y+'% satisfied'}}},
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'},grid:{color:line}},x:{grid:{display:false}}}}
+});
+
+new Chart(document.getElementById('segSize'),{
+  type:'doughnut',
+  data:{labels:['Frequent Business','At-Risk / Disloyal','Dissatisfied Loyal','Standard'],
+    datasets:[{data:[50.9,18.3,27.7,3.1],
+      backgroundColor:[steel,good,accent,'#B9BEC6'],borderColor:'#fff',borderWidth:2}]},
+  options:{cutout:'58%',plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:12,font:{size:12}}},
+    tooltip:{callbacks:{label:c=>c.label+': '+c.parsed+'%'}}}}
+});
+
+new Chart(document.getElementById('segSat'),{
+  type:'bar',
+  data:{labels:['Standard','Frequent Business','At-Risk / Disloyal','Dissatisfied Loyal'],
+    datasets:[{data:[100,70.6,24.0,0],
+      backgroundColor:['#B9BEC6',steel,good,accent],borderRadius:4}]},
+  options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.parsed.x+'% satisfied'}}},
+    scales:{x:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'},grid:{color:line}},y:{grid:{display:false}}}}
+});
+</script>
+</body>
+</html>

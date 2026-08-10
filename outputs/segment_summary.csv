@@ -1,0 +1,5 @@
+segment,customers,avg_age,avg_experience,pct_satisfied
+Frequent Business,66114,43.31,3.4068735819947507,0.71
+Dissatisfied Loyal,35946,38.47,3.1174088911144406,0.0
+At-Risk / Disloyal,23780,30.35,3.124931455004205,0.24
+Standard,4040,37.84,3.4808440594059444,1.0
